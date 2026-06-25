@@ -4,6 +4,35 @@
 
 系统采用 Step List 架构：算法模块先根据输入生成完整、不可变的步骤列表，界面播放器只负责切换当前步骤并渲染对应快照。这样可以支持播放、暂停、上一步、下一步、重置和速度调节，也便于对算法输出做单元测试。
 
+## 🏗 架构
+
+```mermaid
+graph TD
+    subgraph "输入层"
+        A["算法选择器<br/>4种算法"]
+        B["参数输入<br/>数组 / N值"]
+    end
+
+    subgraph "核心层 — Step List 架构"
+        C["Algorithm 模块<br/>bubbleSort / quickSort<br/>nQueens / hanoiTower"]
+        D["Step[] 步骤生成<br/>完整不可变步骤列表"]
+    end
+
+    subgraph "播放 & 渲染层"
+        E["StepPlayer<br/>播放/暂停/步进/调速"]
+        F["Visual Renderers<br/>Bar / Board / Tower"]
+    end
+
+    subgraph "AI 增强"
+        G["LLM API<br/>智能讲解 / 问答"]
+    end
+
+    A --> C
+    B --> C
+    C --> D --> E --> F
+    E -.-> G -.-> F
+```
+
 ## 技术栈
 
 - Vite
